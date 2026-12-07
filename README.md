@@ -3,6 +3,8 @@
 Trợ lý du lịch phân tích văn bản bằng **mô hình Hugging Face miễn phí chạy cục bộ** (thư viện `transformers`, CPU)
 với giao diện **Streamlit**. Không cần mua credit, không cần Access Token.
 
+🌐 **Ứng dụng đã triển khai (Streamlit Community Cloud):** https://mytravelapper-dqvd3y8mgkwusmbtebfhxt.streamlit.app/
+
 ## Chức năng
 
 | Tab | Mô tả | Mô hình |
@@ -56,7 +58,7 @@ Kiểm thử logic (không cần tải mô hình): `python -m pytest tests -q`
 1. Đẩy toàn bộ thư mục này lên một repository **GitHub** (không gồm cache mô hình).
 2. Vào <https://share.streamlit.io> → *Create app* → chọn repo, nhánh, **Main file path = `app.py`**.
 3. Bấm *Deploy*. Lần đầu khởi động sẽ cài `requirements.txt` và tải mô hình nên khá lâu.
-4. Ghi đường link `https://<tên-app>.streamlit.app` vào mục 9 của notebook.
+4. Ghi đường link `https://<tên-app>.streamlit.app` vào mục 9 của notebook (đã ghi: xem đầu file).
 
 Giới hạn RAM của Community Cloud ≈ 2.7 GB → trên Cloud ứng dụng tự động nạp mô hình ở dạng `bfloat16`
 (giảm một nửa RAM) và chỉ nạp mô hình khi tính năng tương ứng được dùng. Có thể ép kiểu số bằng biến môi trường

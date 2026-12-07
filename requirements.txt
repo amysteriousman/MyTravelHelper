@@ -4,6 +4,7 @@ torch
 transformers
 streamlit
 pandas
+altair
 huggingface_hub
 sentencepiece
 protobuf
