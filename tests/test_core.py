@@ -317,9 +317,29 @@ def test_english_topic_keywords_do_not_match_unrelated_prefixes(text, expected):
 
 
 def test_english_intent_keywords_do_not_hijack_photos_or_phone():
-    assert "find_restaurant" not in find_intent_keywords("Best places to take photos in Hoi An next weekend")
+    kw_photos = find_intent_keywords("Best places to take photos in Hoi An next weekend")
+    assert "find_restaurant" not in kw_photos
+    assert "find_attraction" in kw_photos
     assert "find_restaurant" not in find_intent_keywords("What is the reception phone number?")
     assert "find_restaurant" in find_intent_keywords("Where to eat good pho in Hanoi?")
+
+
+def test_classify_intent_does_not_force_other_when_nli_rejects_other():
+    def travel_split_nli(texts, candidate_labels, **_):
+        scores = []
+        for lab in candidate_labels:
+            if "unrelated to travel" in lab:
+                scores.append(0.02)
+            elif "tourist attractions" in lab:
+                scores.append(0.31)
+            elif "itinerary" in lab:
+                scores.append(0.27)
+            else:
+                scores.append(0.40 / (len(candidate_labels) - 3))
+        return [{"sequence": texts[0], "labels": list(candidate_labels), "scores": scores}]
+
+    res = classify_intent(travel_split_nli, "Where would you recommend wandering around in Hue?")
+    assert res.top.intent == "find_attraction"
 
 
 def test_unaccented_vietnamese_intent_classification():

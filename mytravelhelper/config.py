@@ -218,8 +218,15 @@ INTENTS: dict[str, dict] = {
         "vi": "Tìm điểm tham quan",
         "icon": "🏞️",
         "phrase": "tourist attractions and places to visit",
-        "keywords_vi": ["tham quan", "địa điểm", "đi đâu chơi", "chơi ở đâu", "điểm đến", "danh lam", "check-in", "có gì chơi", "có gì hay"],
-        "keywords_en": ["attraction", "sightseeing", "place to visit", "places to visit", "things to do", "landmark", "see in"],
+        "keywords_vi": [
+            "tham quan", "địa điểm", "đi đâu chơi", "chơi ở đâu", "điểm đến", "danh lam",
+            "check-in", "chụp ảnh", "chụp hình", "sống ảo", "ngắm cảnh", "có gì chơi", "có gì hay",
+        ],
+        "keywords_en": [
+            "attraction", "sightseeing", "place to visit", "places to visit", "place to go", "places to go",
+            "where to go", "things to do", "landmark", "see in", "take photo", "take picture",
+            "photo spot", "must-see", "scenic",
+        ],
     },
     "plan_itinerary": {
         "vi": "Lập lịch trình",

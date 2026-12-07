@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -58,6 +59,21 @@ PLACEHOLDER = "— Chọn một mẫu có sẵn —"
 
 def sentiment_badge(label: str) -> str:
     return f":{SENTIMENT_COLOR.get(label, 'gray')}[{sentiment_icon(label)} **{sentiment_label_vi(label)}**]"
+
+
+def horizontal_score_chart(labels: list[str], scores: list[float], x_title: str) -> None:
+    df = pd.DataFrame({"Nhãn": labels, x_title: scores})
+    chart = (
+        alt.Chart(df)
+        .mark_bar()
+        .encode(
+            x=alt.X(f"{x_title}:Q", scale=alt.Scale(domain=[0, 1])),
+            y=alt.Y("Nhãn:N", sort=labels, axis=alt.Axis(labelLimit=260, title=None)),
+            tooltip=["Nhãn:N", alt.Tooltip(f"{x_title}:Q", format=".3f")],
+        )
+        .properties(height=max(220, 28 * len(labels)))
+    )
+    st.altair_chart(chart, use_container_width=True)
 
 
 def highlight_entities_html(text: str, entities) -> str:
@@ -152,8 +168,7 @@ def render_review_result(res: dict, topic_threshold: float) -> None:
     st.markdown("  ".join(f"`{t.icon} {t.name_vi} ({t.score:.0%})`" for t in chosen))
     if not any(t.score >= topic_threshold for t in everything):
         st.caption("Không chủ đề nào vượt ngưỡng; hiển thị chủ đề gần nhất.")
-    chart = pd.DataFrame({"Điểm": [t.score for t in everything]}, index=[f"{t.icon} {t.name_vi}" for t in everything])
-    st.bar_chart(chart, horizontal=True)
+    horizontal_score_chart([f"{t.icon} {t.name_vi}" for t in everything], [t.score for t in everything], "Điểm")
     with st.expander("Mệnh đề làm bằng chứng cho từng chủ đề"):
         st.dataframe(
             pd.DataFrame([{"Chủ đề": f"{t.icon} {t.name_vi}", "Điểm": round(t.score, 3), "Mệnh đề": t.evidence}
@@ -213,11 +228,12 @@ def render_request_result(res: dict) -> None:
     c1.metric("Ý định dự đoán", f"{intent.top.icon} {intent.top.name_vi}", f"{intent.top.score:.0%}", delta_color="off")
     if not intent.confident:
         c1.warning("Độ tin cậy thấp – yêu cầu có thể mơ hồ hoặc không liên quan đến du lịch.")
-    c2.bar_chart(
-        pd.DataFrame({"Xác suất": [s.score for s in intent.ranking]},
-                     index=[f"{s.icon} {s.name_vi}" for s in intent.ranking]),
-        horizontal=True,
-    )
+    with c2:
+        horizontal_score_chart(
+            [f"{s.icon} {s.name_vi}" for s in intent.ranking],
+            [s.score for s in intent.ranking],
+            "Xác suất",
+        )
     st.subheader("2️⃣ Thực thể")
     if entities:
         st.markdown(highlight_entities_html(text, entities), unsafe_allow_html=True)

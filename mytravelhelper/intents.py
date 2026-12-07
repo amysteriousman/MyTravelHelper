@@ -95,8 +95,8 @@ def classify_intent(zeroshot_pipe, text: str, confidence_threshold: float = 0.35
         final = dict(nli_by_key)
         travel_keys = [k for k in keys if k != "other"]
         best_travel = max((final[k] for k in travel_keys), default=0.0)
-        if "other" in final and best_travel < confidence_threshold:
-            # Không có từ khóa du lịch và mọi ý định du lịch đều dưới ngưỡng → chuyển về "other"
+        if "other" in final and best_travel < confidence_threshold and final["other"] >= 0.08:
+            # Không có từ khóa du lịch, ý định du lịch thấp và mô hình không bác bỏ nhãn "other"
             final["other"] = max(final["other"], 1.0 - best_travel)
             norm = sum(final.values()) or 1.0
             final = {k: v / norm for k, v in final.items()}
