@@ -1,0 +1,19 @@
+# Môi trường & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# KHÔNG nộp / không đẩy lên GitHub: thư mục cache chứa trọng số mô hình (sẽ tự tải lại khi chạy app)
+.cache/
+huggingface/
+hf_cache/
+models/
+*.safetensors
+*.bin
+
+# Khác
+.streamlit/secrets.toml
+.DS_Store
